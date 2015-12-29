@@ -1,5 +1,3 @@
-# Interact with the API
-
 ## Sending requests
 For interaction with the Woording API you can send POST requests in JSON format to the following addresses.
 NOTE: The API address is api.woording.com
