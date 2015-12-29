@@ -76,7 +76,7 @@ This is used to register a new user
     * `"Successfully created user, please verify email."` -> User is created
     * `"ERROR, username and/or email do already exist"` -> User does already exist
 
-#### /saveList
+#### /savelist
 To save edited or new lists
 
 - Params:
