@@ -1,0 +1,160 @@
+# Interact with the API
+
+## Sending requests
+For interaction with the Woording API you can send POST requests in JSON format to the following addresses.
+NOTE: The API address is api.woording.com
+NOTE: Names between <> are variables
+
+#### /authenticate
+- Params:
+    * `username` -> The username of the user you want to authenticate
+    * `password` -> The password of the same user
+- Response:
+    * Authentication token in JSON format
+    * Param of the authentication token is `token`
+    * E.g.: 
+```json
+{
+    "token":"<token>"
+}
+```
+
+#### /<username>
+- Param:
+    * `token` -> The authentication token to authenticate the user who is viewing this user and to respond with the right lists
+- Response:
+    * The server responses in the following format:
+```json
+{
+    "username": "<username>",
+    "email":"<email>",
+    "lists":[]
+}
+```
+    * The username is the same as the username in the URL and the email is the email of that user.
+    * The lists in the array are using the following format:
+```json
+{
+    "listname":"<listname>",
+    "language_1_tag":"<language_1_tag>",
+    "language_2_tag":"<language_2_tag>",
+    "shared_with":"<shared_with>"
+}
+```
+    * Shared with could be '0' for shared with nobody, '1' for shared with friends and '2' for shared with everybody
+
+#### /<username>/<listname>
+- Params:
+    * `token` -> the token to authenticate the user who is viewing this list
+- Response:
+    * The response is in the following format:
+```json
+{
+    "listname":"<listname>",
+    "language_1_tag":"<language_1_tag>",
+    "language_2_tag":"<language_2_tag>",
+    "shared_with":"<shared_with>",
+    "words":"<words>"
+}
+```
+    * Shared with could be '0' for shared with nobody, '1' for shared with friends and '2' for shared with everybody
+    * The words in the array are using the following format:
+```json
+{
+    "language_1_text":"<language_1_text>",
+    "language_2_text":"<language_2_text>"
+}
+```
+
+#### /register
+This is used to register a new user
+
+- Params:
+    * `username` -> Username of the new user
+    * `password` -> Password of the new user
+    * `email` -> Email of the new user
+- Response:
+    * NOTE: This is a string response
+    * `"Successfully created user, please verify email."` -> User is created
+    * `"ERROR, username and/or email do already exist"` -> User does already exist
+
+#### /saveList
+To save edited or new lists
+
+- Params:
+    * `username` -> Username of the list owner
+    * `token` -> Authentication token of the current user
+    * `list_data` -> The new or edited list in the same format as the list you get from `/<username>/<listname>`
+- Response:
+    * NOTE: This is a string response
+    * `"Saved list"` -> Confirmation that the list is saved
+
+#### /deleteList
+To delete a list
+
+- Params:
+    * `username` -> Username of the list owner
+    * `listname` -> List name of the list that you want to delete
+    * `token` -> Authentication token of the current user
+- Response:
+    * NOTE: This is a string response
+    * `"Successfully deleted list"` -> The list is deleted
+    * `"No list found"` -> Can't find any list with that list name
+
+#### /friendRequest
+This is used to send friend requests
+
+- Params:
+    * `username` -> Username of the current user
+    * `friendname` -> Name of the user you want as friend
+- Response:
+    * NOTE: This is a string response
+    * `"Email sent"` -> An email with the friend request is sent to the other user
+    * `"ERROR, already friends"` -> You are already friends
+
+#### /getFriends
+Used to get the friends of a user
+
+- Params:
+    * `username` -> Username of the current user
+    * `token` -> Authentication token of the current user
+- Response:
+    * NOTE: This is a JSON array response
+    * You get an array with for each friend a JSON object in the following format:
+```json
+{
+    "username":"<username>",
+    "email":"<email>"
+}
+```
+
+#### /changePassword
+Used to change your password
+
+- Params:
+    * `username` -> Username of the current user
+    * `old_password` -> The old password of that user
+    * `new_password` -> The new password of that user
+    * `token` -> The authentication token of the current user
+-Response:
+    * NOTE: This is a string response
+    * `"Changed password"` -> Password successfully changed
+    * `"ERROR, Wrong password"` -> The `old_password` param is wrong
+
+## Error responses
+Responding is done just by using the standard http status codes wich are defined [here](http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html). So if you get a `200 - OK` response on you request, you get a response as described above. Otherwise I will short tell you what other responses mean.
+
+#### 400 - Bad Request
+You get this error when your request is not in JSON format and/or you did not fill in all needed fields. E.g. sending an authorization request without sending an password.
+
+#### 401 - Unauthorized
+When you send an expired token or a wrong token get this error. NOTE: When you send no token you get a bad request (400) error.
+
+#### 405 - Method Not Allowed
+You are probably sending a request with a `GET` method and not the needed `POST` method.
+
+#### 5xx - Server error
+All response codes starting with an 5 are our fault. The server encountered an unexpected condition which prevented it from fulfilling the request.
+
+
+
