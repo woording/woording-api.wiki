@@ -140,7 +140,7 @@ Used to change your password
     * `"ERROR, Wrong password"` -> The `old_password` param is wrong
 
 ## Error responses
-Responding is done just by using the standard http status codes wich are defined [here](http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html). So if you get a `200 - OK` response on you request, you get a response as described above. Otherwise I will short tell you what other responses mean.
+Responding is done just by using the standard http status codes wich are defined http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html[here]. So if you get a `200 - OK` response on you request, you get a response as described above. Otherwise I will short tell you what other responses mean.
 
 #### 400 - Bad Request
 You get this error when your request is not in JSON format and/or you did not fill in all needed fields. E.g. sending an authorization request without sending an password.
