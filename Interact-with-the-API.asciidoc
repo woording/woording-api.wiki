@@ -120,8 +120,13 @@ Used to get the friends of a user
     * `username` -> Username of the current user
     * `token` -> Authentication token of the current user
 - Response:
-    * NOTE: This is a JSON array response
-    * You get an array with for each friend a JSON object in the following format:
+    * You first get a JSON object with an JSON array like so:
+```json
+{
+    "friends": ["<friends>"]
+}
+```
+    * The array is filled with an JSON object for each friend in the following format:
 ```json
 {
     "username":"<username>",
