@@ -7,7 +7,7 @@ NOTE The API address is api.woording.com
 NOTE Names between <> are variables
 
 ### /authenticate
-- Params:
+- Parameters:
     * `username` -> The username of the user you want to authenticate
     * `password` -> The password of the same user
 - Response:
@@ -21,7 +21,7 @@ NOTE Names between <> are variables
 ```
 
 ### /<username>
-- Param:
+- Parameters:
     * `token` -> The authentication token to authenticate the user who is viewing this user and to respond with the right lists
 - Response:
     * The server responses in the following format:
@@ -45,7 +45,7 @@ NOTE Names between <> are variables
     * Shared with could be '0' for shared with nobody, '1' for shared with friends and '2' for shared with everybody
 
 ### /<username>/<listname>
-- Params:
+- Parameters:
     * `token` -> the token to authenticate the user who is viewing this list
 - Response:
     * The response is in the following format:
@@ -70,7 +70,7 @@ NOTE Names between <> are variables
 ### /register
 This is used to register a new user
 
-- Params:
+- Parameters:
     * `username` -> Username of the new user
     * `password` -> Password of the new user
     * `email` -> Email of the new user
@@ -82,7 +82,7 @@ This is used to register a new user
 ### /savelist
 To save edited or new lists
 
-- Params:
+- Parameters:
     * `username` -> Username of the list owner
     * `token` -> Authentication token of the current user
     * `list_data` -> The new or edited list in the same format as the list you get from `/<username>/<listname>`
@@ -93,7 +93,7 @@ To save edited or new lists
 ### /deleteList
 To delete a list
 
-- Params:
+- Parameters:
     * `username` -> Username of the list owner
     * `listname` -> List name of the list that you want to delete
     * `token` -> Authentication token of the current user
@@ -105,7 +105,7 @@ To delete a list
 ### /friendRequest
 This is used to send friend requests
 
-- Params:
+- Parameters:
     * `username` -> Username of the current user
     * `friendname` -> Name of the user you want as friend
 - Response:
@@ -116,7 +116,7 @@ This is used to send friend requests
 ### /getFriends
 Used to get the friends of a user
 
-- Params:
+- Parameters:
     * `username` -> Username of the current user
     * `token` -> Authentication token of the current user
 - Response:
@@ -137,7 +137,7 @@ Used to get the friends of a user
 ### /changePassword
 Used to change your password
 
-- Params:
+- Parameters:
     * `username` -> Username of the current user
     * `old_password` -> The old password of that user
     * `new_password` -> The new password of that user
@@ -168,5 +168,4 @@ For testing you can use `curl`. An example of a `curl` command that interacts wi
 ```bash
 curl -i -X POST -H "Content-Type: application/json" -d "{<json-data>}" http://api.woording.com/<url>
 ```
-
 
