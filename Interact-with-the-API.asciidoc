@@ -21,7 +21,7 @@ NOTE Names between <> are variables
 ```
 
 ### /<username>
-- Parameters:
+- Parameter:
     * `token` -> The authentication token to authenticate the user who is viewing this user and to respond with the right lists
 - Response:
     * The server responses in the following format:
@@ -45,7 +45,7 @@ NOTE Names between <> are variables
     * Shared with could be '0' for shared with nobody, '1' for shared with friends and '2' for shared with everybody
 
 ### /<username>/<listname>
-- Parameters:
+- Parameter:
     * `token` -> the token to authenticate the user who is viewing this list
 - Response:
     * The response is in the following format:
