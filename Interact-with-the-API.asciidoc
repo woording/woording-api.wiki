@@ -49,7 +49,15 @@ NOTE Names between <> are variables
     * `token` -> the token to authenticate the user who is viewing this list
 - Response:
     * The response is in the following format:
-
+```json
+{
+    "listname":"<listname>",
+    "language_1_tag":"<language_1_tag>",
+    "language_2_tag":"<language_2_tag>",
+    "shared_with":"<shared_with>",
+    "words":"<words>"
+}
+```
     * Shared with could be '0' for shared with nobody, '1' for shared with friends and '2' for shared with everybody
     * The words in the array are using the following format:
 ```json
