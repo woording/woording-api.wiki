@@ -29,7 +29,7 @@ NOTE Names between <> are variables
 {
     "username": "<username>",
     "email":"<email>",
-    "lists":[]
+    "lists":["<lists>"]
 }
 ```
     * The username is the same as the username in the URL and the email is the email of that user.
@@ -55,7 +55,7 @@ NOTE Names between <> are variables
     "language_1_tag":"<language_1_tag>",
     "language_2_tag":"<language_2_tag>",
     "shared_with":"<shared_with>",
-    "words":"<words>"
+    "words":["<words>"]
 }
 ```
     * Shared with could be '0' for shared with nobody, '1' for shared with friends and '2' for shared with everybody
@@ -92,7 +92,7 @@ To save edited or new lists
     "language_1_tag":"<language_1_tag>",
     "language_2_tag":"<language_2_tag>",
     "shared_with":"<shared_with>",
-    "words":"<words>"
+    "words":["<words>"]
 }
 ```
 - Response:
