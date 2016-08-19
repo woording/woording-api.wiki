@@ -2,7 +2,7 @@
 
 For interaction with the Woording API you can send POST requests in JSON format to the following addresses.
 
-NOTE The API address is api.woording.com
+NOTE The API address is https://api.woording.com
 
 NOTE Names between <> are variables
 
@@ -175,6 +175,6 @@ All response codes starting with an 5 are our fault. The server encountered an u
 For testing you can use `curl`. An example of a `curl` command that interacts with the API is displayed below.
 
 ```bash
-curl -i -X POST -H "Content-Type: application/json" -d "{<json-data>}" http://api.woording.com/<url>
+curl -i -X POST -H "Content-Type: application/json" -d "{<json-data>}" https://api.woording.com/<url>
 ```
 
